@@ -18,7 +18,8 @@ class PropertyFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => 'Gîte ' . $this->faker->city(),
+            'ical_export_token' => bin2hex(random_bytes(16)), // Génère un token unique
         ];
     }
 }

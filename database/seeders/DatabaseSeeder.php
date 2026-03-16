@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
+use App\Models\Property;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Crée 6 gîtes, chacun ayant 2 canaux de réservation et quelques réservations
+        Property::factory(6)
+            ->has(\App\Models\Channel::factory()->count(2))
+            ->has(\App\Models\Booking::factory()->count(5))
+            ->create();
     }
 }

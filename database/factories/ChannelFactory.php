@@ -18,7 +18,9 @@ class ChannelFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'property_id' => \App\Models\Property::factory(),
+            'platform_name' => $this->faker->randomElement(['Airbnb', 'Booking', 'Abritel']),
+            'import_url' => $this->faker->url(),
         ];
     }
 }

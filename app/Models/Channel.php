@@ -9,4 +9,9 @@ class Channel extends Model
 {
     /** @use HasFactory<\Database\Factories\ChannelFactory> */
     use HasFactory;
+
+    public function property() 
+    {
+        return $this->belongsTo(Property::class);
+    }
 }

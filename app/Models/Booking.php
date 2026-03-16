@@ -9,4 +9,9 @@ class Booking extends Model
 {
     /** @use HasFactory<\Database\Factories\BookingFactory> */
     use HasFactory;
+
+    public function property()
+    {
+        return $this->belongsTo(Property::class);
+    }
 }
